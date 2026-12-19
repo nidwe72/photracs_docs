@@ -13,6 +13,16 @@ which use photracs as their example application throughout.
 | `photracs_tests_ui` | the UI tests and their snapshot database |
 | `photracs_docs` | this documentation |
 
+## Specifications
+
+The application's specs, one line per spec, generated from their front
+matter. Spec references resolve across both sites with the same text: a
+bare `L8.1` or `lenses.md L8` links to wherever that spec lives. The roadmap
+(`specifications.md`) and the framework's specs are on the framework site.
+
+```{spec-index}
+```
+
 ```{toctree}
 :caption: Specifications (internal)
 :maxdepth: 2

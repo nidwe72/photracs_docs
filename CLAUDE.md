@@ -17,6 +17,10 @@ web app `../photracs_frontend`, UI tests `../photracs_tests_ui`, DBs
   `docs/specs/` here in repo split phase F3 (until then they are in
   `../cyrodracs_docs/docs/specs/`); the roadmap `specifications.md` and the
   framework specs stay in `../cyrodracs_docs`.
+- **One spec index over both sites** (repo split F2): references resolve and
+  link across with unchanged text; `./build.sh check` runs the sibling's
+  `tools/check_refs.py` (both spec folders and all code repos). A spec file
+  name or prefix used on both sites fails build and check.
 - `./build.sh build` must pass (strict, `-W`); the full gate
   (`../photracs/tools/gate.sh`) builds both sites.
 - Commit and push only when the user says so.

@@ -17,12 +17,21 @@ without the other.
 ./build.sh setup   # once: sets up the tools in ../cyrodracs_docs
 ./build.sh build   # strict HTML build -> docs/_build/html/index.html
 ./build.sh serve   # live reload on http://127.0.0.1:8001 (the framework site uses 8000)
+./build.sh check   # spec references of both sites and the code repos resolve
 ./build.sh clean
 ```
 
 The workspace (the folder holding all repos and `cyrodracs_db/`) is found as
 in every script of the project: `$CYRODRACS_WORKSPACE`, else the first folder
 above this one that holds `cyrodracs_db/`.
+
+## Spec references across the sites
+
+Both sites share one spec index: spec file names and ID prefixes are unique
+over both, so `lenses.md L8` or a bare `G7.8` resolves wherever the spec
+lives and links to the other site's built HTML (or, under `serve`, to its
+serve URL). Build both sites for the links to work in the browser. The spec
+index on the start page ends with a pointer line to the framework's specs.
 
 ## Layout
 

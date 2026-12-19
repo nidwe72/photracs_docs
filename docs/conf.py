@@ -85,3 +85,16 @@ import codefacts  # noqa: E402  (cyrodracs_docs/docs/_ext, on the path above)
 cyrodracs_workspace = str(codefacts.find_workspace(HERE))
 cyrodracs_config_db = str(Path(cyrodracs_workspace) / "cyrodracs_db" / "appConfig.db")  # read-only
 cyrodracs_demo_config = ["DataForm:testForm", "DataForm:testForm2"]
+
+# The other docs site (repo split F2): the framework's specs and the roadmap
+# live in cyrodracs_docs. References to them resolve with the same text and
+# link to its built HTML (or to its serve URL under ./build.sh serve); the
+# spec index ends with a pointer line to its specs.
+specrefs_sibling = {
+    "name": "cyrodracs_docs",
+    "title": "cyrodracs docs",
+    "label": "Framework specs",
+    "root": str(TOOLS),
+    "serve_url": "http://127.0.0.1:8000",  # cyrodracs_docs/build.sh serve
+    "index": "specs/specifications.html",
+}

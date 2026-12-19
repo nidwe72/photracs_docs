@@ -7,6 +7,9 @@
 #   ./build.sh setup   set up the tools in ../cyrodracs_docs (its build.sh setup)
 #   ./build.sh build   strict HTML build (warnings are errors) into docs/_build/html
 #   ./build.sh serve   live-reload server on http://127.0.0.1:8001
+#   ./build.sh check   spec references of both sites and the code repos must
+#                      resolve (the sibling's tools/check_refs.py: one index
+#                      over cyrodracs_docs and photracs_docs)
 #   ./build.sh clean   remove build output
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -47,11 +50,16 @@ case "${1:-build}" in
     ;;
   serve)
     need_setup
-    "$VENV/bin/sphinx-autobuild" -q docs "$OUT/html" --host 127.0.0.1 --port 8001
+    # links to the sibling site cyrodracs_docs go to its serve URL (:8000)
+    CYRODRACS_DOCS_SERVE=1 "$VENV/bin/sphinx-autobuild" -q docs "$OUT/html" --host 127.0.0.1 --port 8001
+    ;;
+  check)
+    need_setup
+    "$VENV/bin/python" "$TOOLS/tools/check_refs.py"
     ;;
   clean)
     rm -rf "$OUT"
     ;;
   *)
-    echo "usage: $0 {setup|build|serve|clean}" >&2; exit 2 ;;
+    echo "usage: $0 {setup|build|serve|check|clean}" >&2; exit 2 ;;
 esac
