@@ -13,10 +13,12 @@ web app `../photracs_frontend`, UI tests `../photracs_tests_ui`, DBs
   names and IDs never change, front matter of specs and guide pages, the
   Done rule, notation, "check, don't sync". Spec areas are the framework's
   (`AREAS` in `specstatus.py`); an area page here lists only this site's specs.
-- Specs of the application (`lenses.md`, `domainEntities.md`) move to
-  `docs/specs/` here in repo split phase F3 (until then they are in
-  `../cyrodracs_docs/docs/specs/`); the roadmap `specifications.md` and the
-  framework specs stay in `../cyrodracs_docs`.
+- Specs of the application (`lenses.md`, prefix L; `domainEntities.md`,
+  prefix D) live in `docs/specs/` here since repo split F3 (history before:
+  `git -C ../cyrodracs_docs log -- docs/specs/<file>`); the roadmap
+  `specifications.md` and the framework specs stay in `../cyrodracs_docs`.
+  The class diagram of `photracs.model` is `docs/diagrams/domain-entities.puml`
+  (shown on `domainEntities.md`); update it with the model.
 - **One spec index over both sites** (repo split F2): references resolve and
   link across with unchanged text; `./build.sh check` runs the sibling's
   `tools/check_refs.py` (both spec folders and all code repos). A spec file

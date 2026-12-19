@@ -38,7 +38,9 @@ index on the start page ends with a pointer line to the framework's specs.
 | Path | Content |
 |---|---|
 | `docs/index.md` | Start page |
+| `docs/specs/` | The application's specs: `lenses.md` (L), `domainEntities.md` (D) |
 | `docs/specs/areas/` | Area pages of the application's specs (same areas as the framework site) |
+| `docs/diagrams/` | `domain-entities.puml`, the class diagram of `photracs.model` (shown on `domainEntities.md`; `style.iuml` comes from the sibling) |
 | `docs/conf.py` | Sphinx configuration on the sibling's extensions |
 
 ## Related repositories
@@ -50,5 +52,8 @@ index on the start page ends with a pointer line to the framework's specs.
 ## History
 
 New repository of the repo split (phase F1, 2026-12-19); no imported
-history. The application's specs move here from `cyrodracs_docs` with their
-own commits later in the docs split.
+history. The application's specs `lenses.md` and `domainEntities.md` and the
+diagram `domain-entities.puml` were copied here from `cyrodracs_docs` in
+phase F3 (from its commit 04d2a34; their earlier history is there:
+`git -C ../cyrodracs_docs log -- docs/specs/lenses.md`) and deleted there in
+the next commit of `cyrodracs_docs`.

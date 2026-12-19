@@ -10,4 +10,7 @@ lenses feature.
 ```{toctree}
 :maxdepth: 1
 :hidden:
+
+../domainEntities
+../lenses
 ```
