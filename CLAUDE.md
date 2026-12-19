@@ -6,7 +6,7 @@ web app `../photracs_frontend`, UI tests `../photracs_tests_ui`, DBs
 
 - **One tool set:** this repo has no docs tools of its own. `docs/conf.py`
   loads the Sphinx extensions from `../cyrodracs_docs/docs/_ext`; `build.sh`
-  (`setup|build|serve|clean`) uses `../cyrodracs_docs/.venv` and its PlantUML
+  (`setup|build|serve|check [--strict]|verified PAGE|clean`) uses `../cyrodracs_docs/.venv` and its PlantUML
   jar; `!include style.iuml` finds `../cyrodracs_docs/docs/diagrams/style.iuml`.
   Change tools there, never copy them here.
 - **All rules of `../cyrodracs_docs/CLAUDE.md` apply here too:** spec file
@@ -23,8 +23,14 @@ web app `../photracs_frontend`, UI tests `../photracs_tests_ui`, DBs
   link across with unchanged text; `./build.sh check` runs the sibling's
   `tools/check_refs.py` (both spec folders and all code repos). A spec file
   name or prefix used on both sites fails build and check.
-- `./build.sh build` must pass (strict, `-W`); the full gate
-  (`../photracs/tools/gate.sh`) builds both sites.
+- **Guide page** `docs/running.md` ("Running photracs", repo split F4):
+  the application's commands for daily work; the framework guides in
+  `../cyrodracs_docs` keep photracs as their example. Its `covers:` /
+  `verified:` front matter is checked by the sibling's drift check per site
+  (`./build.sh check` runs `check_drift.py --site docs`; Done rule:
+  re-read, then `./build.sh verified running`).
+- `./build.sh build` and `./build.sh check --strict` must pass; the full gate
+  (`../photracs/tools/gate.sh`) builds and checks both sites.
 - Commit and push only when the user says so.
 
 Workspace overview: `../CLAUDE.md`.

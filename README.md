@@ -17,7 +17,9 @@ without the other.
 ./build.sh setup   # once: sets up the tools in ../cyrodracs_docs
 ./build.sh build   # strict HTML build -> docs/_build/html/index.html
 ./build.sh serve   # live reload on http://127.0.0.1:8001 (the framework site uses 8000)
-./build.sh check   # spec references of both sites and the code repos resolve
+./build.sh check   # spec references of both sites and the code repos resolve,
+                   # and the guide page matches the code (drift check, --strict: STALE fails)
+./build.sh verified running   # after re-reading the page against the code
 ./build.sh clean
 ```
 

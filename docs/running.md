@@ -1,0 +1,171 @@
+---
+covers:
+  photracs:
+    - dev-app.sh
+    - tools/gate.sh
+    - tools/backup.sh
+    - tools/apply-migrations.sh
+    - tools/config-diff.sh
+    - tools/ensure-framework.sh
+    - tools/importer/lens_import.py
+  photracs_frontend:
+    - pubspec.yaml
+    - tools/prepare-build.sh
+    - start-frontend.sh
+  photracs_tests_ui:
+    - run.sh
+verified:
+  photracs: fae9db1
+  photracs_frontend: 13f2b2b
+  photracs_tests_ui: d96fb83
+---
+
+# Running photracs
+
+photracs runs from four repositories of its own next to the three of the
+framework, all in one workspace folder with the databases in
+`cyrodracs_db/`. This page lists the commands for daily work on the
+application. The framework docs (`cyrodracs_docs`) explain each of them in
+detail with photracs as the example: the Administrator Guide, "Setup and
+operation", and the Developer Guide, "Testing" and "How-to guides".
+
+| Repository | What you run there |
+|---|---|
+| `photracs` | `dev-app.sh`, the full gate and the tools in `tools/` |
+| `photracs_frontend` | `start-frontend.sh` (hot reload); its `tools/prepare-build.sh` is called by the scripts |
+| `photracs_tests_ui` | `run.sh`, the UI tests |
+| `photracs_docs` | `build.sh`, this site |
+
+Every script finds the workspace the same way: `$CYRODRACS_WORKSPACE` when
+it is set, else the first folder above the script that holds
+`cyrodracs_db/`. So they run from any working directory.
+
+## The application for daily use
+
+```bash
+photracs/dev-app.sh start     # backend on port 8090, web app on http://localhost:8383
+photracs/dev-app.sh status    # what listens on 8090 and 8383; does the backend answer?
+photracs/dev-app.sh stop      # stop both
+```
+
+`start` stops what runs on the two ports, backs up the development
+databases, builds what changed and starts both. The backend jar is built
+again when the framework repo `cyrodracs` or the application repo
+`photracs` changed (the jar holds both; the framework jar is installed
+first by `tools/ensure-framework.sh`). It runs from its own copy
+`photracs/.cache/dev-backend.jar`, so tests and builds never disturb it;
+its log is `photracs/backend.log`. The web app is built from
+`photracs_frontend` when the web app, the framework library
+`cyrodracs_frontend` or the override file (below) changed.
+
+There is no hot reload: after a code change, run `start` again. For
+frontend work with hot reload, `photracs_frontend/start-frontend.sh` runs
+the web app in Chrome; it talks to a backend on port 8080.
+
+## The frontend version rule
+
+The web app does not take the framework library from its folder but a
+**released version**: `photracs_frontend/pubspec.yaml` names a tag of
+`cyrodracs_frontend`:
+
+```yaml
+  cyrodracs_frontend:
+    git:
+      url: https://github.com/nidwe72/cyrodracs_frontend.git
+      ref: v0.1.0
+```
+
+For local work the file `photracs_frontend/pubspec_overrides.yaml` points
+the dependency to the library's working copy `../cyrodracs_frontend`, so
+your latest library code is used without a release and without network:
+
+```yaml
+dependency_overrides:
+  cyrodracs_frontend:
+    path: ../cyrodracs_frontend
+```
+
+The file is git-ignored and never committed. `tools/prepare-build.sh`
+(called by `dev-app.sh`, `run.sh`, `start-frontend.sh` and the gate) writes
+it when it is missing and the library folder exists, and says so; an
+existing file is never changed. Before `flutter pub get` it copies the
+library's committed `pubspec.lock` into the web app, so both resolve the
+same package versions; the web app's own `pubspec.lock` is git-ignored too.
+
+A library change the web app needs is finished only with a new release:
+raise the library's version, tag it, set the new `ref` here, and run the
+gate, whose release check builds the web app against the tag without the
+override. The steps are in the framework's Developer Guide, how-to
+"Release a framework frontend version".
+
+## Checks
+
+```bash
+photracs/tools/gate.sh fast            # during the work, a few minutes
+photracs/tools/gate.sh full --strict   # before a commit, about half an hour
+photracs_tests_ui/run.sh               # only the UI tests
+```
+
+The **full gate** checks the whole workspace: the backend tests of both
+Maven projects (framework unit tests in `cyrodracs`, the Spring tests in
+`photracs`), the Flutter tests of the library and the web app with the
+release check, the importer tests, the database scripts and the
+configuration drift, the UI tests and both docs sites. Nothing may pass
+silently: a missing repository, a skipped suite or a pending database
+script is red. Its logs are in `photracs/.cache/gate/`.
+
+`photracs_tests_ui/run.sh` builds what changed, starts its own backend
+(port 8181) and web app (port 8282) on a fresh copy of the snapshot
+database `photracs_tests_ui/snapshot/photracs.db`, runs the tests and
+prints a short summary; on a failure it names the artifacts folder with a
+screenshot and a trace. `run.sh --help` lists its options.
+
+## Databases, scripts and backups
+
+The development database is `cyrodracs_db/appConfig.db`; the UI tests and
+the backend tests use copies of the snapshot. A change of the database is
+a new numbered script (application scripts `A…` in
+`photracs/src/main/resources/db/migrations-app/`, framework scripts `V…` in
+`cyrodracs`), applied to both databases:
+
+```bash
+photracs/tools/apply-migrations.sh cyrodracs_db/appConfig.db --check   # applied and pending scripts
+photracs/tools/apply-migrations.sh cyrodracs_db/appConfig.db           # apply the pending ones
+photracs/tools/apply-migrations.sh photracs_tests_ui/snapshot/photracs.db
+photracs/tools/config-diff.sh          # configuration of the dev DB vs the snapshot
+```
+
+The script runs the framework's migration runner with photracs' own
+scripts and backs the database up before it changes anything. A script
+that was applied is never edited.
+
+```bash
+photracs/tools/backup.sh              # back up appConfig.db and appConfigBootstrap.db
+photracs/tools/backup.sh --prune 5    # and keep only the 5 newest per file
+```
+
+Backups go to `cyrodracs_db/backups/`; `--prune` deletes only the
+script's own time-stamped backups, never the `…_pre_<script>.db` copies of
+the migration runner. `dev-app.sh start` makes a backup each time.
+
+## Lens data
+
+`photracs/tools/importer/lens_import.py <db> [<export folder>]` reads a
+delivery of lens data (export files) into a database, phase by phase;
+`--dry-run` rolls everything back and `--review <file>` writes the counts
+and the review list. Run it on a copy of the database first.
+Every delivery is kept in git under `tools/importer/exports/`; those files
+and the lens sources in `tools/migrations/` are data and never change. The
+importer's tests: `cd photracs/tools/importer/tests && python3 -m unittest`.
+
+## This documentation
+
+```bash
+photracs_docs/build.sh build     # strict build into docs/_build/html
+photracs_docs/build.sh serve     # live reload on http://127.0.0.1:8001
+photracs_docs/build.sh check     # spec references and this site's guide pages
+```
+
+The site has no tools of its own: it uses those of `cyrodracs_docs` (run
+`cyrodracs_docs/build.sh setup` once). The two sites link to each other's
+specifications, so build both.

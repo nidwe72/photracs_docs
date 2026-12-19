@@ -13,6 +13,13 @@ which use photracs as their example application throughout.
 | `photracs_tests_ui` | the UI tests and their snapshot database |
 | `photracs_docs` | this documentation |
 
+```{toctree}
+:caption: Guide
+:maxdepth: 2
+
+running
+```
+
 ## Specifications
 
 The application's specs, one line per spec, generated from their front
