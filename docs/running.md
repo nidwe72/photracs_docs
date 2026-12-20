@@ -11,13 +11,14 @@ covers:
   photracs_frontend:
     - pubspec.yaml
     - tools/prepare-build.sh
+    - tools/update-lock.sh
     - start-frontend.sh
   photracs_tests_ui:
     - run.sh
 verified:
-  photracs: fae9db1
-  photracs_frontend: 13f2b2b
-  photracs_tests_ui: d96fb83
+  photracs: 1eb8b29
+  photracs_frontend: 072b2a9
+  photracs_tests_ui: 1c8c37f
 ---
 
 # Running photracs
@@ -90,11 +91,19 @@ The file is git-ignored and never committed. `tools/prepare-build.sh`
 it when it is missing and the library folder exists, and says so; an
 existing file is never changed. Before `flutter pub get` it copies the
 library's committed `pubspec.lock` into the web app, so both resolve the
-same package versions; the web app's own `pubspec.lock` is git-ignored too.
+same package versions.
+
+The web app's own `pubspec.lock` is committed, resolved against the
+library tag: a fresh clone builds with a plain `flutter pub get` and gets
+exactly the tested package versions, with or without the library folder
+next to it. After every build `dev-app.sh`, `run.sh`, `start-frontend.sh`
+and the gate call `tools/prepare-build.sh --restore`, which puts the
+committed lock back, so `git status` stays clean. After a `flutter pub get`
+by hand with the override, run that command yourself before committing.
 
 A library change the web app needs is finished only with a new release:
-raise the library's version, tag it, set the new `ref` here, and run the
-gate, whose release check builds the web app against the tag without the
+raise the library's version, tag it, set the new `ref` here, regenerate
+the lock with `tools/update-lock.sh`, commit both, and run the gate, whose release check builds the web app against the tag without the
 override. The steps are in the framework's Developer Guide, how-to
 "Release a framework frontend version".
 
