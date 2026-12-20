@@ -1,6 +1,7 @@
 ---
 covers:
   photracs:
+    - pom.xml
     - dev-app.sh
     - tools/gate.sh
     - tools/backup.sh
@@ -16,8 +17,8 @@ covers:
   photracs_tests_ui:
     - run.sh
 verified:
-  photracs: 1eb8b29
-  photracs_frontend: 072b2a9
+  photracs: e65cee1
+  photracs_frontend: 8223f4a
   photracs_tests_ui: 1c8c37f
 ---
 
@@ -63,7 +64,47 @@ There is no hot reload: after a code change, run `start` again. For
 frontend work with hot reload, `photracs_frontend/start-frontend.sh` runs
 the web app in Chrome; it talks to a backend on port 8080.
 
-## The frontend version rule
+## The framework version rule
+
+photracs uses **one framework version** on both sides: the backend
+`photracs/pom.xml` and the web app `photracs_frontend/pubspec.yaml` name the
+same release `vX.Y.Z` of the framework (today `v0.1.0`); the gate checks
+that they agree. What is committed always names that release, so each
+repository builds from GitHub alone; for local work two git-ignored
+**private switches** make both use the framework folders next to them
+instead. A new framework version: the framework's Developer Guide, how-to
+"Release a framework version".
+
+### The backend
+
+`photracs/pom.xml` names the framework jar as JitPack serves it, built from
+the tag of the `cyrodracs` repository:
+
+```xml
+<cyrodracs.groupId>com.github.nidwe72</cyrodracs.groupId>
+<cyrodracs.version>v0.1.0</cyrodracs.version>
+```
+
+with the repository `https://jitpack.io`. For local work the file
+`photracs/.mvn/maven.config` switches the build to the jar installed from
+`../cyrodracs` (`sciens:cyrodracs`, the version in its `pom.xml`):
+
+```text
+-Dcyrodracs.groupId=sciens
+-Dcyrodracs.version=0.1.0
+```
+
+Maven reads it on every build in `photracs` (`./mvnw`, the IDE).
+`tools/ensure-framework.sh` writes it and installs the framework jar when
+the framework code changed; `dev-app.sh`, `run.sh` and the gate call it. It
+is git-ignored, so a clone of `photracs` alone builds on the release
+(`./mvnw package -DskipTests`; the tests need the workspace). Delete it to
+try the release locally; the next `ensure-framework.sh` writes it again.
+The gate's backend release check builds a copy of `photracs` without the
+switch against the framework tag, installed under the release coordinates
+into a scratch Maven repository (offline).
+
+### The web app
 
 The web app does not take the framework library from its folder but a
 **released version**: `photracs_frontend/pubspec.yaml` names a tag of
@@ -117,8 +158,9 @@ photracs_tests_ui/run.sh               # only the UI tests
 
 The **full gate** checks the whole workspace: the backend tests of both
 Maven projects (framework unit tests in `cyrodracs`, the Spring tests in
-`photracs`), the Flutter tests of the library and the web app with the
-release check, the importer tests, the database scripts and the
+`photracs`), the backend release check (photracs on the framework
+release, without the switch), the Flutter tests of the library and the
+web app with the frontend release check, the importer tests, the database scripts and the
 configuration drift, the UI tests and both docs sites. Nothing may pass
 silently: a missing repository, a skipped suite or a pending database
 script is red. Its logs are in `photracs/.cache/gate/`.
