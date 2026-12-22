@@ -16,10 +16,11 @@ covers:
     - start-frontend.sh
   photracs_tests_ui:
     - run.sh
+    - pom.xml
 verified:
-  photracs: 752b218
-  photracs_frontend: f7d3bc6
-  photracs_tests_ui: 1c8c37f
+  photracs: fc5a536
+  photracs_frontend: 2718df4
+  photracs_tests_ui: f2fb3a3
 ---
 
 # Running photracs
@@ -66,10 +67,10 @@ the web app in Chrome; it talks to a backend on port 8080.
 
 ## The framework version rule
 
-photracs uses **one framework version** on both sides: the backend
-`photracs/pom.xml` and the web app `photracs_frontend/pubspec.yaml` name the
-same release `vX.Y.Z` of the framework (today `v0.2.0`); the gate checks
-that they agree. What is committed always names that release, so each
+photracs uses **one framework version** everywhere: the backend
+`photracs/pom.xml`, the web app `photracs_frontend/pubspec.yaml` and the UI
+tests `photracs_tests_ui/pom.xml` name the same release `vX.Y.Z` of the
+framework (today `v0.3.0`); the gate checks that they agree. What is committed always names that release, so each
 repository builds from GitHub alone; for local work two git-ignored
 **private switches** make both use the framework folders next to them
 instead. A new framework version: the framework's Developer Guide, how-to
@@ -83,7 +84,7 @@ built from the tag of the `cyrodracs` repository:
 
 ```xml
 <cyrodracs.groupId>com.github.nidwe72.cyrodracs</cyrodracs.groupId>
-<cyrodracs.version>v0.2.0</cyrodracs.version>
+<cyrodracs.version>v0.3.0</cyrodracs.version>
 ```
 
 with the repository `https://jitpack.io`. For local work the file
@@ -92,7 +93,7 @@ with the repository `https://jitpack.io`. For local work the file
 
 ```text
 -Dcyrodracs.groupId=sciens
--Dcyrodracs.version=0.2.0
+-Dcyrodracs.version=0.3.0
 ```
 
 Maven reads it on every build in `photracs` (`./mvnw`, the IDE).
@@ -105,6 +106,14 @@ The gate's backend release check builds a copy of `photracs` without the
 switch against the framework tag, installed under the release coordinates
 into a scratch Maven repository (offline).
 
+The UI tests work the same way: `photracs_tests_ui/pom.xml` names the
+framework's UI testkit `cyrodracs-testkit` of the same release, and their
+own git-ignored switch `photracs_tests_ui/.mvn/maven.config` (same content,
+also written by `photracs/tools/ensure-framework.sh`, which their `run.sh`
+calls) makes them use the testkit installed from `../cyrodracs`. The
+release check also compiles a copy of the UI tests without that switch on
+the released testkit.
+
 ### The web app
 
 The web app does not take the framework library from its folder but a
@@ -115,7 +124,7 @@ The web app does not take the framework library from its folder but a
   cyrodracs_frontend:
     git:
       url: https://github.com/nidwe72/cyrodracs_frontend.git
-      ref: v0.2.0
+      ref: v0.3.0
 ```
 
 For local work the file `photracs_frontend/pubspec_overrides.yaml` points
