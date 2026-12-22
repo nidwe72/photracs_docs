@@ -17,7 +17,7 @@ covers:
   photracs_tests_ui:
     - run.sh
 verified:
-  photracs: 362ffac
+  photracs: 63f6a1f
   photracs_frontend: 8223f4a
   photracs_tests_ui: 1c8c37f
 ---
@@ -158,9 +158,10 @@ photracs_tests_ui/run.sh               # only the UI tests
 
 The **full gate** checks the whole workspace: the backend tests of both
 Maven projects (framework unit tests in `cyrodracs`, the Spring tests in
-`photracs`), the backend release check (photracs on the framework
-release, without the switch), the Flutter tests of the library and the
-web app with the frontend release check, the importer tests, the database scripts and the
+`photracs`), the Flutter tests of the library and the web app, the
+release check of both sides (the framework's shared
+`cyrodracs/tools/app-release-check.sh`: photracs and its web app on the
+framework release, without the switch and the override), the importer tests, the database scripts and the
 configuration drift, the UI tests and both docs sites. Nothing may pass
 silently: a missing repository, a skipped suite or a pending database
 script is red. Its logs are in `photracs/.cache/gate/`.
