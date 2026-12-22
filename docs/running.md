@@ -17,7 +17,7 @@ covers:
   photracs_tests_ui:
     - run.sh
 verified:
-  photracs: b54d201
+  photracs: 752b218
   photracs_frontend: f7d3bc6
   photracs_tests_ui: 1c8c37f
 ---
@@ -157,15 +157,19 @@ photracs/tools/gate.sh full --strict   # before a commit, about half an hour
 photracs_tests_ui/run.sh               # only the UI tests
 ```
 
-The **full gate** checks the whole workspace: the backend tests of both
-Maven projects (framework unit tests in `cyrodracs`, the Spring tests in
-`photracs`), the Flutter tests of the library and the web app, the
-release check of both sides (the framework's shared
-`cyrodracs/tools/app-release-check.sh`: photracs and its web app on the
-framework release, without the switch and the override), the importer tests, the database scripts and the
-configuration drift, the UI tests and both docs sites. Nothing may pass
-silently: a missing repository, a skipped suite or a pending database
-script is red. Its logs are in `photracs/.cache/gate/`.
+The **full gate** checks the whole workspace. It first runs the
+framework's own gate `cyrodracs/tools/gate.sh` in the same mode (the
+framework's unit tests, the GraphQL schema snapshot, the Flutter tests of
+the library, the framework's demo app and the framework docs) and takes its
+results over, then checks the photo app's part: the Spring tests in
+`photracs`, the Flutter test of the web app, the release check of both
+sides (the framework's shared `cyrodracs/tools/app-release-check.sh`:
+photracs and its web app on the framework release, without the switch and
+the override), the importer tests, the database scripts and the
+configuration drift, the UI tests and the photo app's docs site. Nothing
+may pass silently: a missing repository, a skipped suite or a pending
+database script is red. Its logs are in `photracs/.cache/gate/`, those of
+the framework gate in `cyrodracs/.cache/gate/`.
 
 `photracs_tests_ui/run.sh` builds what changed, starts its own backend
 (port 8181) and web app (port 8282) on a fresh copy of the snapshot
