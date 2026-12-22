@@ -17,7 +17,7 @@ covers:
   photracs_tests_ui:
     - run.sh
 verified:
-  photracs: e65cee1
+  photracs: 362ffac
   photracs_frontend: 8223f4a
   photracs_tests_ui: 1c8c37f
 ---
