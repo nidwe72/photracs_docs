@@ -17,8 +17,8 @@ covers:
   photracs_tests_ui:
     - run.sh
 verified:
-  photracs: 63f6a1f
-  photracs_frontend: 8223f4a
+  photracs: b54d201
+  photracs_frontend: f7d3bc6
   photracs_tests_ui: 1c8c37f
 ---
 
@@ -68,7 +68,7 @@ the web app in Chrome; it talks to a backend on port 8080.
 
 photracs uses **one framework version** on both sides: the backend
 `photracs/pom.xml` and the web app `photracs_frontend/pubspec.yaml` name the
-same release `vX.Y.Z` of the framework (today `v0.1.0`); the gate checks
+same release `vX.Y.Z` of the framework (today `v0.2.0`); the gate checks
 that they agree. What is committed always names that release, so each
 repository builds from GitHub alone; for local work two git-ignored
 **private switches** make both use the framework folders next to them
@@ -77,21 +77,22 @@ instead. A new framework version: the framework's Developer Guide, how-to
 
 ### The backend
 
-`photracs/pom.xml` names the framework jar as JitPack serves it, built from
-the tag of the `cyrodracs` repository:
+`photracs/pom.xml` names the framework jar (and, for the tests, the
+framework's test support `cyrodracs-test-support`) as JitPack serves them,
+built from the tag of the `cyrodracs` repository:
 
 ```xml
-<cyrodracs.groupId>com.github.nidwe72</cyrodracs.groupId>
-<cyrodracs.version>v0.1.0</cyrodracs.version>
+<cyrodracs.groupId>com.github.nidwe72.cyrodracs</cyrodracs.groupId>
+<cyrodracs.version>v0.2.0</cyrodracs.version>
 ```
 
 with the repository `https://jitpack.io`. For local work the file
 `photracs/.mvn/maven.config` switches the build to the jar installed from
-`../cyrodracs` (`sciens:cyrodracs`, the version in its `pom.xml`):
+`../cyrodracs` (group `sciens`, the version in its `pom.xml`):
 
 ```text
 -Dcyrodracs.groupId=sciens
--Dcyrodracs.version=0.1.0
+-Dcyrodracs.version=0.2.0
 ```
 
 Maven reads it on every build in `photracs` (`./mvnw`, the IDE).
@@ -114,7 +115,7 @@ The web app does not take the framework library from its folder but a
   cyrodracs_frontend:
     git:
       url: https://github.com/nidwe72/cyrodracs_frontend.git
-      ref: v0.1.0
+      ref: v0.2.0
 ```
 
 For local work the file `photracs_frontend/pubspec_overrides.yaml` points
