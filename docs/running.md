@@ -18,7 +18,7 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: fc5a536
+  photracs: e9dca09
   photracs_frontend: 2718df4
   photracs_tests_ui: f2fb3a3
 ---
@@ -176,8 +176,12 @@ sides (the framework's shared `cyrodracs/tools/app-release-check.sh`:
 photracs and its web app on the framework release, without the switch and
 the override), the importer tests, the database scripts and the
 configuration drift, the UI tests and the photo app's docs site. Nothing
-may pass silently: a missing repository, a skipped suite or a pending
-database script is red. Its logs are in `photracs/.cache/gate/`, those of
+may pass silently: a missing repository, a suite that ran no test or a
+pending database script is red. A suite whose repositories did not change
+since its last green run is skipped and named as such (`skipped: unchanged
+since <commit>`); `--strict` and `--no-skip` run everything, and `--plan`
+shows what would run. Only one gate runs at a time. The summary ends with
+the time of each step. Its logs are in `photracs/.cache/gate/`, those of
 the framework gate in `cyrodracs/.cache/gate/`.
 
 `photracs_tests_ui/run.sh` builds what changed, starts its own backend
