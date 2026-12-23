@@ -24,7 +24,7 @@ running
 
 The application's specs, one line per spec, generated from their front
 matter. Spec references resolve across both sites with the same text: a
-bare `L8.1` or `lenses.md L8` links to wherever that spec lives. The roadmap
+bare `L3.1` or `lenses.md L8` links to wherever that spec lives. The roadmap
 (`specifications.md`) and the framework's specs are on the framework site.
 
 ```{spec-index}
