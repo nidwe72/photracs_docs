@@ -18,9 +18,9 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: e9dca09
+  photracs: 082b995
   photracs_frontend: 2718df4
-  photracs_tests_ui: f2fb3a3
+  photracs_tests_ui: 1338440
 ---
 
 # Running photracs
@@ -188,7 +188,11 @@ the framework gate in `cyrodracs/.cache/gate/`.
 (port 8181) and web app (port 8282) on a fresh copy of the snapshot
 database `photracs_tests_ui/snapshot/photracs.db`, runs the tests and
 prints a short summary; on a failure it names the artifacts folder with a
-screenshot and a trace. `run.sh --help` lists its options.
+screenshot and a trace (the folders of the last 3 runs are kept).
+`run.sh --help` lists its options, among them `--build-only`, `--no-build`,
+`--ports` and `--shard k/n`: the full gate builds once and then runs the UI
+tests as two shards at the same time on their own ports and database
+copies (about 12 instead of 23 minutes).
 
 ## Databases, scripts and backups
 
