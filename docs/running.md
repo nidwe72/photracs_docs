@@ -18,7 +18,7 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: ae8615e
+  photracs: 07f9532
   photracs_frontend: 2718df4
   photracs_tests_ui: 1338440
 ---
@@ -162,7 +162,7 @@ override. The steps are in the framework's Developer Guide, how-to
 
 ```bash
 photracs/tools/gate.sh fast            # during the work, a few minutes
-photracs/tools/gate.sh full --strict   # before a commit, about half an hour
+photracs/tools/gate.sh full --strict   # before a commit, about 17 min
 photracs_tests_ui/run.sh               # only the UI tests
 ```
 
@@ -181,8 +181,9 @@ pending database script is red. A suite whose repositories did not change
 since its last green run is skipped and named as such (`skipped: unchanged
 since <commit>`); `--strict` and `--no-skip` run everything, and `--plan`
 shows what would run. After the builds, which run one after another, the
-steps run side by side (the UI tests, the framework gate, the backend
-tests, …); the summary keeps their fixed order and ends with the time and
+steps run side by side (the UI tests beside the backend tests, the web
+app's test and release check, the importer tests and the cheap checks;
+the framework gate, with the demo's browser tests, after the UI tests); the summary keeps their fixed order and ends with the time and
 start of each step. `--serial` runs them one after another. Only one gate
 runs at a time, and `dev-app.sh start` refuses while a gate runs. Its logs are in `photracs/.cache/gate/`, those of
 the framework gate in `cyrodracs/.cache/gate/`.
