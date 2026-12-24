@@ -18,7 +18,7 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: 07f9532
+  photracs: 0421b07
   photracs_frontend: 2718df4
   photracs_tests_ui: 1338440
 ---
@@ -162,7 +162,7 @@ override. The steps are in the framework's Developer Guide, how-to
 
 ```bash
 photracs/tools/gate.sh fast            # during the work, a few minutes
-photracs/tools/gate.sh full --strict   # before a commit, about 17 min
+photracs/tools/gate.sh full --strict   # before a commit, about 16 min
 photracs_tests_ui/run.sh               # only the UI tests
 ```
 
