@@ -18,7 +18,7 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: 082b995
+  photracs: 9e7bba0
   photracs_frontend: 2718df4
   photracs_tests_ui: 1338440
 ---
@@ -180,8 +180,11 @@ may pass silently: a missing repository, a suite that ran no test or a
 pending database script is red. A suite whose repositories did not change
 since its last green run is skipped and named as such (`skipped: unchanged
 since <commit>`); `--strict` and `--no-skip` run everything, and `--plan`
-shows what would run. Only one gate runs at a time. The summary ends with
-the time of each step. Its logs are in `photracs/.cache/gate/`, those of
+shows what would run. After the builds, which run one after another, the
+steps run side by side (the UI tests, the framework gate, the backend
+tests, …); the summary keeps their fixed order and ends with the time and
+start of each step. `--serial` runs them one after another. Only one gate
+runs at a time, and `dev-app.sh start` refuses while a gate runs. Its logs are in `photracs/.cache/gate/`, those of
 the framework gate in `cyrodracs/.cache/gate/`.
 
 `photracs_tests_ui/run.sh` builds what changed, starts its own backend
