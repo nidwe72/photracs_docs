@@ -461,7 +461,10 @@ Complete list from review 1 (row ids of the dev DB):
   null value or missing key. Every template on an optional reference is
   guarded: `{{name}}{{#producer}} ({{producer.company.name}}){{/producer}}`
   for mounts (the 125 new mounts have no producer), `{{#mount}}…{{/mount}}`
-  for lenses (522 without mount).
+  for lenses (522 without mount). (Since framework 0.4.0, BF1b,
+  `viewIntegration.md` V6.4: one shared renderer, an empty value renders
+  as empty text and only a missing key throws; the guards stay, they keep
+  out empty brackets.)
 - `ConfigIntegrityChecker` does not check templates, search fields or sort
   fields, so P4 is verified by rendering, not by the integrity check
   alone.
