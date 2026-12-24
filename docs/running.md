@@ -18,9 +18,9 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: 0421b07
+  photracs: 720ae68
   photracs_frontend: 2718df4
-  photracs_tests_ui: 1338440
+  photracs_tests_ui: 8c4dec8
 ---
 
 # Running photracs
@@ -54,8 +54,10 @@ photracs/dev-app.sh stop      # stop both
 `start` stops what runs on the two ports, backs up the development
 databases, builds what changed and starts both. The backend jar is built
 again when the framework repo `cyrodracs` or the application repo
-`photracs` changed (the jar holds both; the framework jar is installed
-first by `tools/ensure-framework.sh`). It runs from its own copy
+`photracs` or the installed framework jar changed (the jar holds both;
+the framework jar is installed first by `tools/ensure-framework.sh`; an
+old `target/` jar holding another framework jar is deleted before the
+build, `cyrodracs/tools/app-jar.sh`). It runs from its own copy
 `photracs/.cache/dev-backend.jar`, so tests and builds never disturb it;
 its log is `photracs/backend.log`. The web app is built from
 `photracs_frontend` when the web app, the framework library
