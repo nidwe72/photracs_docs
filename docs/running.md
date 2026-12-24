@@ -18,7 +18,7 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: 9e7bba0
+  photracs: c5e7028
   photracs_frontend: 2718df4
   photracs_tests_ui: 1338440
 ---
