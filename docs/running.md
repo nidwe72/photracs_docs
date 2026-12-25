@@ -18,7 +18,7 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: 3cd10e2
+  photracs: ac9a2de
   photracs_frontend: a394dba
   photracs_tests_ui: 61e49a1
 ---
@@ -66,6 +66,19 @@ its log is `photracs/backend.log`. The web app is built from
 There is no hot reload: after a code change, run `start` again. For
 frontend work with hot reload, `photracs_frontend/start-frontend.sh` runs
 the web app in Chrome; it talks to a backend on port 8080.
+
+
+**Release mode.** While the ignored file `photracs/.cache/t0-run` exists,
+its first line names a released framework tag (for example `v0.4.0`) and
+`start` builds from releases only: the backend from the committed
+`photracs` on that framework release from JitPack (`pom.xml` must name the
+tag; the jar must hold exactly the released framework jar), the web app
+from the committed `photracs_frontend` on the same library tag, with its
+committed `pubspec.lock` enforced. Unfinished framework work in the
+working copies then never reaches the daily application. `start` and
+`status` print "mode: release mode, v0.4.0"; delete the file to go back,
+the next `start` rebuilds both. Details: the framework docs'
+Administrator Guide, setup page.
 
 ## The framework version rule
 
@@ -187,7 +200,7 @@ steps run side by side (the UI tests beside the backend tests, the web
 app's test and release check, the importer tests and the cheap checks;
 the framework gate, with the demo's browser tests, after the UI tests); the summary keeps their fixed order and ends with the time and
 start of each step. `--serial` runs them one after another. Only one gate
-runs at a time, and `dev-app.sh start` refuses while a gate runs. Its logs are in `photracs/.cache/gate/`, those of
+runs at a time; `dev-app.sh start` refuses while a gate runs and holds the gate lock itself while it builds, so a gate started meanwhile refuses. Its logs are in `photracs/.cache/gate/`, those of
 the framework gate in `cyrodracs/.cache/gate/`.
 
 `photracs_tests_ui/run.sh` builds what changed, starts its own backend
