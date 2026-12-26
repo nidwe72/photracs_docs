@@ -18,9 +18,9 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: 2f4010c
-  photracs_frontend: 7a1f15c
-  photracs_tests_ui: 0af1d92
+  photracs: 0449352
+  photracs_frontend: ddfd692
+  photracs_tests_ui: e9ab895
 ---
 
 # Running photracs
@@ -85,7 +85,7 @@ Administrator Guide, setup page.
 photracs uses **one framework version** everywhere: the backend
 `photracs/pom.xml`, the web app `photracs_frontend/pubspec.yaml` and the UI
 tests `photracs_tests_ui/pom.xml` name the same release `vX.Y.Z` of the
-framework (today `v0.5.0`); the gate checks that they agree. What is committed always names that release, so each
+framework (today `v0.6.0`); the gate checks that they agree. What is committed always names that release, so each
 repository builds from GitHub alone; for local work two git-ignored
 **private switches** make both use the framework folders next to them
 instead. A new framework version: the framework's Developer Guide, how-to
@@ -99,7 +99,7 @@ built from the tag of the `cyrodracs` repository:
 
 ```xml
 <cyrodracs.groupId>com.github.nidwe72.cyrodracs</cyrodracs.groupId>
-<cyrodracs.version>v0.5.0</cyrodracs.version>
+<cyrodracs.version>v0.6.0</cyrodracs.version>
 ```
 
 with the repository `https://jitpack.io`. For local work the file
@@ -108,7 +108,7 @@ with the repository `https://jitpack.io`. For local work the file
 
 ```text
 -Dcyrodracs.groupId=sciens
--Dcyrodracs.version=0.5.0
+-Dcyrodracs.version=0.6.0
 ```
 
 Maven reads it on every build in `photracs` (`./mvnw`, the IDE).
@@ -139,7 +139,7 @@ The web app does not take the framework library from its folder but a
   cyrodracs_frontend:
     git:
       url: https://github.com/nidwe72/cyrodracs_frontend.git
-      ref: v0.5.0
+      ref: v0.6.0
 ```
 
 For local work the file `photracs_frontend/pubspec_overrides.yaml` points
