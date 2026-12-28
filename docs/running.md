@@ -18,9 +18,9 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: 0449352
+  photracs: 715b65a
   photracs_frontend: ddfd692
-  photracs_tests_ui: e9ab895
+  photracs_tests_ui: 11c2c8f
 ---
 
 # Running photracs
@@ -231,6 +231,13 @@ photracs/tools/config-diff.sh          # configuration of the dev DB vs the snap
 The script runs the framework's migration runner with photracs' own
 scripts and backs the database up before it changes anything. A script
 that was applied is never edited.
+
+A framework script that is newer than the framework release
+`photracs/pom.xml` names (the release gap) reaches both databases only in
+the release phase. Until then the copies the tests run on get it: the
+backend tests apply exactly those scripts to their copy of the snapshot,
+and `run.sh` to its copy, since the backend built from the working copies
+may need them; the snapshot itself stays as it is.
 
 ```bash
 photracs/tools/backup.sh              # back up appConfig.db and appConfigBootstrap.db
