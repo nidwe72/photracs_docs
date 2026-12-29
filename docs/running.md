@@ -18,9 +18,9 @@ covers:
     - run.sh
     - pom.xml
 verified:
-  photracs: d5280d0
+  photracs: df74b5f
   photracs_frontend: 47d3057
-  photracs_tests_ui: 16c9c88
+  photracs_tests_ui: e5fb8aa
 ---
 
 # Running photracs
@@ -237,7 +237,12 @@ A framework script that is newer than the framework release
 the release phase. Until then the copies the tests run on get it: the
 backend tests apply exactly those scripts to their copy of the snapshot,
 and `run.sh` to its copy, since the backend built from the working copies
-may need them; the snapshot itself stays as it is.
+may need them; the snapshot itself stays as it is. A step of the work
+may also apply such scripts to the snapshot ahead of the release (the
+development database keeps waiting for the release): the gate then notes
+the snapshot's longer ledger and compares the configuration of a copy of
+the development database with those scripts applied, never the database
+itself.
 
 ```bash
 photracs/tools/backup.sh              # back up appConfig.db and appConfigBootstrap.db
